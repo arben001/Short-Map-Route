@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.45);
+    border-radius: 9999px;
+}
+
+/* Google Maps Transport Pills */
+.mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+.dark .mode-pill { color: #94a3b8; }
+.mode-pill:hover { background: #f1f5f9; }
+.dark .mode-pill:hover { background: #1e293b; }
+
+.mode-pill.active {
+    background: #e8f0fe;
+    color: #1a73e8;
+}
+.dark .mode-pill.active {
+    background: rgba(26, 115, 232, 0.25);
+    color: #60a5fa;
+}
+
+/* Google Maps Search Inputs & Dropdowns */
+.gmaps-input {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+    transition: all 0.15s ease;
+}
+.dark .gmaps-input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+}
+.gmaps-input:focus {
+    outline: none;
+    border-color: #1a73e8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+.dark .gmaps-input:focus {
+    background: #0f172a;
+}
+
+.gmaps-dropdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 2500;
+}
+.dark .gmaps-dropdown {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+/* Google Maps Pin & Clickable Place Labels */
+.custom-gis-pin-wrapper {
+    background: transparent !important;
+    border: none !important;
+    overflow: visible !important;
+}
+.gis-pin-container { position: relative; width: 100%; height: 100%; }
+.gis-pin-dot {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+    transition: transform 0.15s ease;
+}
+.gis-pin-container:hover .gis-pin-dot { transform: scale(1.35); }
+
+.gis-muni-label, .gis-brgy-label, .gis-poi-label {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: calc(100% + 5px);
+    white-space: nowrap;
+    pointer-events: auto;
+    cursor: pointer;
+    text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;
+}
+.gis-muni-label:hover, .gis-brgy-label:hover, .gis-poi-label:hover {
+    text-decoration: underline;
+}
+.gis-muni-label { font-size: 12px; font-weight: 800; color: #0f172a; }
+.gis-brgy-label { font-size: 10px; font-weight: 700; color: #334155; }
+.gis-poi-label  { font-size: 9.5px; font-weight: 700; color: #1d4ed8; left: calc(100% + 4px); }
+
+#map.show-muni-labels .gis-muni-label { display: inline-block; }
+#map.show-brgy-labels .gis-brgy-label { display: inline-block; }
+#map.show-poi-labels .gis-poi-label   { display: inline-block; }
+
+#map.satellite-active .gis-muni-label,
+#map.satellite-active .gis-brgy-label,
+#map.satellite-active .gis-poi-label {
+    color: #ffffff;
+    text-shadow: -1px -1px 0 #0f172a, 1px -1px 0 #0f172a, -1px 1px 0 #0f172a, 1px 1px 0 #0f172a;
+}
+
+/* Framed Map Window Style when Resized */
+#map-shell.is-framed {
+    border-radius: 18px;
+    border: 2px solid rgba(148, 163, 184, 0.5);
+}
+
+/* Auto Zoom-Out Button Entrance Pop */
+@keyframes bounceOnce {
+    0% { transform: translateY(10px) scale(0.92); opacity: 0; }
+    60% { transform: translateY(-3px) scale(1.03); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.animate-bounce-once {
+    animation: bounceOnce 0.25s ease-out forwards;
+}
+
+/* Dark Mode Map Filter (when in Roadmap view) */
+.dark #map:not(.satellite-active) .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+/* Animated Route Dash */
+.animated-polyline {
+    stroke-dasharray: 12, 8;
+    animation: routeFlow 1.2s linear infinite;
+}
+@keyframes routeFlow {
+    to { stroke-dashoffset: -20; }
+}
+
+.leaflet-popup-content-wrapper { border-radius: 14px !important; }
+.dark .leaflet-popup-content-wrapper, .dark .leaflet-popup-tip {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
